@@ -1,0 +1,222 @@
+.contact-page {
+    position: relative;
+    min-height: 100vh;
+    color: white;
+    overflow: hidden;
+}
+.contact-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("./ecomm.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    filter: brightness(35%);
+    transform: scale(1.05);
+
+    z-index: -1;
+}
+
+.contact-heading {
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.contact-subheading {
+    color: rgb(200, 200, 200);
+}
+
+.contact-box {
+    background-color:transparent;
+    border: 1px solid black;
+    box-shadow: 0px 0px 5px whitesmoke;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    left: 250px;
+    
+}
+
+.contact-box h3 {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    background-color: #030813;
+    border: 1px solid #333;
+    color: white;
+}
+
+.form-control:focus {
+    background-color: #030813;
+    color: white;
+    box-shadow: none;
+    border-color: white;
+}
+
+.form-control::placeholder {
+    color: #bbb;
+}
+
+.send-btn {
+    background-color: purple;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+}
+
+.send-btn:hover {
+    background-color: rgb(96, 0, 96);
+    color: white;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 28px;
+    margin-top: 20px;
+    margin-left: 50px;
+    text-align: center;
+}
+
+.social-icons i {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-icons i:hover {
+    color: purple;
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+
+    .contact-heading {
+        font-size: 35px;
+    }
+
+    .contact-box {
+        padding: 20px;
+        position: relative;
+        left: 0;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+@media (max-width:992px) {
+    .contact-box {
+        padding: 20px;
+        position: relative;
+        left: 0;
+    }
+    
+}
+
+
+
+
+
+
+
+.footer-section {
+    
+    color: white;
+    padding-top: 40px;
+    background-color: rgb(34, 34, 34);
+}
+
+.newsletter {
+    padding: 20px 50px;
+}
+
+.newsletter h2 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.newsletter p {
+    color: #b3b3b3;
+}
+
+.newsletter-box {
+    display: flex;
+    gap: 12px;
+}
+
+.newsletter-box input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #030813;
+    color: white;
+}
+
+.newsletter-box button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    background-color: #c135db;
+    color: white;
+    font-weight: bold;
+}
+
+.footer-content {
+    padding: 50px 0;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.footer-content p {
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+.footer-content h4 {
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 25px;
+}
+
+hr {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 768px) {
+
+    .newsletter {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .newsletter-box {
+        flex-direction: column;
+    }
+
+    .newsletter-box button {
+        width: 100%;
+    }
+
+    .footer-content {
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+.contact-box {
+    background-color:transparent;
+}
+
