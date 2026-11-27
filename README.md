@@ -50,3 +50,7 @@ Shopzyy is a React-based e-commerce website developed to provide users with a si
 ## Project Name
 
 Shopzyy – E-Commerce Website
+
+## Backend Repository
+
+[Shopzyy Backend](https://github.com/SankariCSE/Shopzyy-Backend)
