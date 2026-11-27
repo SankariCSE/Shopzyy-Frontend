@@ -32,3 +32,21 @@ Shopzyy is a React-based e-commerce website developed to provide users with a si
 - Java
 - Microsoft SQL Server
 - REST APIs
+
+## How to Run
+
+1. Clone the repository.
+2. Open the project folder.
+3. Install dependencies:
+
+   `npm install`
+
+4. Start the application:
+
+   `npm start`
+
+5. Open `http://localhost:3000` in your browser.
+
+## Project Name
+
+Shopzyy – E-Commerce Website
