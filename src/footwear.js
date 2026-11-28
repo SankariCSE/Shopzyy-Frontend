@@ -6,34 +6,17 @@ import {Link} from "react-router-dom";
 
 import { useState } from "react";
 function Footwear(){
-const [showForm, setShowForm] = useState(false);
-const [selectedProduct, setSelectedProduct] = useState(null);
-function handleAdd() {
 
-    const name = document.getElementById("name").value;
-    const phone = document.getElementById("phone").value;
-    const address = document.getElementById("address").value;
+function handleAdd(product) {
 
-    if (name && phone && address) {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(product);
 
-        cart.push({
-            ...selectedProduct,
-            customerName: name,
-            phone: phone,
-            address: address
-        });
+    localStorage.setItem("cart", JSON.stringify(cart));
 
-        localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart successfully!");
 
-        alert("Added to cart successfully!");
-
-        setShowForm(false);
-
-    } else {
-        alert("Please fill all the fields!");
-    }
 }
     return(
         <>
@@ -93,14 +76,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Minimalist Leather Sneakers",
-      price: 78,
-      image: "foot1.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "Minimalist Leather Sneakers",
+    price: 78,
+    image: "foot1.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -131,14 +111,11 @@ function handleAdd() {
 
          <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Performance Running Sneakers",
-      price: 143,
-      image: "foot2.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "Performance Running Sneakers",
+    price: 143,
+    image: "foot2.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -169,14 +146,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "bata comfit formal shoes",
-      price: 129,
-      image: "foot3.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "bata comfit formal shoes",
+    price: 129,
+    image: "foot3.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -209,14 +183,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Kadee Flats",
-      price: 97,
-      image: "foot4.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "Kadee Flats",
+    price: 97,
+    image: "foot4.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -240,39 +211,7 @@ function handleAdd() {
     </div>
 
   </div>
-  {
-  showForm && (
-    <div className="popup">
-
-      <div className="popup-box">
-
-        <h2>Add to Cart</h2>
-
-        <input type="text" placeholder="Enter your name" id='name'/>
-
-        <input type="text" placeholder="Phone number"  id='phone'/>
-
-        <textarea placeholder="Delivery address" id='address'></textarea>
-<div className="popup-buttons">
-
-  <button className="add-btn" onClick={handleAdd}>
-    Add
-  </button>
-
-  <button
-    className="cancel-btn"
-    onClick={() => setShowForm(false)}
-  >
-    Cancel
-  </button>
-
-</div>
-
-      </div>
-
-    </div>
-  )
-}
+  
 <hr className='line'/>
 
   <div className="footer-section">
