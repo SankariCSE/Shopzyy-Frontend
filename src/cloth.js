@@ -7,36 +7,18 @@ import {Link} from "react-router-dom";
 
 import { useState } from "react";
 function Cloth(){
-const [showForm, setShowForm] = useState(false);
-const [selectedProduct, setSelectedProduct] = useState(null);
-function handleAdd() {
+// const [showForm, setShowForm] = useState(false);
+// const [selectedProduct, setSelectedProduct] = useState(null);
+function handleAdd(product) {
 
-    const name = document.getElementById("name").value;
-    const phone = document.getElementById("phone").value;
-    const address = document.getElementById("address").value;
-    console.log("Selected Product:", selectedProduct);
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    if (name && phone && address && selectedProduct) {
+    cart.push(product);
 
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    localStorage.setItem("cart", JSON.stringify(cart));
 
-        cart.push({
-            ...selectedProduct,
-            customerName: name,
-            phone: phone,
-            address: address
-        });
+    alert("Added to cart successfully!");
 
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        alert("Added to cart successfully!");
-        setShowForm(false);
-
-    } else {
-
-        alert("Please fill all the fields!");
-
-    }
 }
     return(
         <>
@@ -96,17 +78,14 @@ function handleAdd() {
           <img src="/cloth1.jpg" alt="Jacket" />
 
           <button
-  className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Italian Wool Overcoat",
-      price: 299,
-      image: "cloth1.jpg"
-    });
-    setShowForm(true);
-  }}
+    className="cart-btn"
+    onClick={() => handleAdd({
+        name: "Italian Wool Overcoat",
+        price: 299,
+        image: "cloth1.jpg"
+    })}
 >
-  Add to Cart
+    Add to Cart
 </button>
         </div>
 
@@ -137,14 +116,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Cashmere Crewneck Sweater",
-      price: 149,
-      image: "cloth2.jpg"
-    });
-    setShowForm(true);
-  }}
+    onClick={() => handleAdd({
+        name: "Cashmere Crewneck Sweater",
+        price: 149,
+        image: "cloth2.jpg"
+    })}
 >
   Add to Cart
 </button>
@@ -177,14 +153,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Relaxed Linen Blazer",
-      price: 179,
-      image: "cloth3.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "Relaxed Linen Blazer",
+    price: 179,
+    image: "cloth3.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -217,14 +190,14 @@ function handleAdd() {
 
          <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
+  onClick={() =>handleAdd({ 
+    
       name: "Minimal Leather Jacket",
       price: 129,
       image: "cloth4.jpg"
-    });
-    setShowForm(true);
-  }}
+    })
+   
+  }
 >
   Add to Cart
 </button>
@@ -256,17 +229,14 @@ function handleAdd() {
           <img src="./cloth5.jpg" alt="T-Shirt" />
 
          <button
-  className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Merino Wool Cardigan",
-      price: 89,
-      image: "cloth5.jpg"
-    });
-    setShowForm(true);
-  }}
+    className="cart-btn"
+    onClick={() => handleAdd({
+        name: "Merino Wool Cardigan",
+        price: 89,
+        image: "cloth5.jpg"
+    })}
 >
-  Add to Cart
+    Add to Cart
 </button>
         </div>
 
@@ -296,17 +266,14 @@ function handleAdd() {
           <img src="./cloth6.jpg" alt="Sweater" />
 
           <button
-  className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Winter Sweater",
-      price: 199,
-      image: "cloth6.jpg"
-    });
-    setShowForm(true);
-  }}
+    className="cart-btn"
+    onClick={() => handleAdd({
+        name: "Winter Sweater",
+        price: 199,
+        image: "cloth6.jpg"
+    })}
 >
-  Add to Cart
+    Add to Cart
 </button>
         </div>
 
@@ -335,18 +302,15 @@ function handleAdd() {
 
           <img src="./cloth7.jpg" alt="Coat" />
 
-          <button
-  className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Formal Coat",
-      price: 349,
-      image: "cloth7.jpg"
-    });
-    setShowForm(true);
-  }}
+         <button
+    className="cart-btn"
+    onClick={() => handleAdd({
+        name: "Formal Coat",
+        price: 349,
+        image: "cloth7.jpg"
+    })}
 >
-  Add to Cart
+    Add to Cart
 </button>
         </div>
 
@@ -376,17 +340,14 @@ function handleAdd() {
           <img src="./cloth8.jpg" alt="Kurta" />
 
           <button
-  className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Traditional Kurta",
-      price: 159,
-      image: "cloth8.jpg"
-    });
-    setShowForm(true);
-  }}
+    className="cart-btn"
+    onClick={() => handleAdd({
+        name: "Traditional Kurta",
+        price: 159,
+        image: "cloth8.jpg"
+    })}
 >
-  Add to Cart
+    Add to Cart
 </button>
         </div>
 
@@ -408,40 +369,7 @@ function handleAdd() {
 
   </div>
 </div>
-{
-  showForm && (
-    <div className="popup">
 
-      <div className="popup-box">
-
-        <h2>Add to Cart</h2>
-
-        <input type="text" placeholder="Enter your name" id='name' />
-
-        <input type="text" placeholder="Phone number" id='phone'/>
-
-        <textarea placeholder="Delivery address" id='address'></textarea>
-
-        <div className="popup-buttons">
-
-  <button className="add-btn" onClick={handleAdd}>
-    Add
-  </button>
-
-  <button
-    className="cancel-btn"
-    onClick={() => setShowForm(false)}
-  >
-    Cancel
-  </button>
-
-</div>
-
-      </div>
-
-    </div>
-  )
-}
 <hr className='line'/>
 
 <div className="footer-section">
