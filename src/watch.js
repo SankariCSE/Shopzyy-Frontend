@@ -7,36 +7,17 @@ import {Link} from "react-router-dom";
 
 import { useState } from "react";
 function Watch(){
-const [showForm, setShowForm] = useState(false);
-const [selectedProduct, setSelectedProduct] = useState(null);
-function handleAdd() {
 
-    const name = document.getElementById("name").value;
-    const phone = document.getElementById("phone").value;
-    const address = document.getElementById("address").value;
+function handleAdd(product) {
 
-    if (name && phone && address) {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(product);
 
-        cart.push({
-            ...selectedProduct,
-            customerName: name,
-            phone: phone,
-            address: address
-        });
+    localStorage.setItem("cart", JSON.stringify(cart));
 
-        localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart successfully!");
 
-        alert("Added to cart successfully!");
-
-        setShowForm(false);
-
-    } else {
-
-        alert("Please fill all the fields!");
-
-    }
 }
     return(
         <>
@@ -95,17 +76,14 @@ function handleAdd() {
           <img src="/watch1.jpg" alt="Jacket" />
 
           <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Sport Chronograph Watch",
-            price: 254,
-            image: "watch1.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Sport Chronograph Watch",
+    price: 254,
+    image: "watch1.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -133,17 +111,14 @@ function handleAdd() {
           <img src="/watch2.jpg" alt="Shirt" />
 
           <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Automatic Dress Watch",
-            price: 95,
-            image: "watch2.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Automatic Dress Watch",
+    price: 95,
+    image: "watch2.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -172,14 +147,11 @@ function handleAdd() {
 
           <button
   className="cart-btn"
-  onClick={() => {
-    setSelectedProduct({
-      name: "Minimalist Smart Watch",
-      price: 149,
-      image: "watch3.jpg"
-    });
-    setShowForm(true);
-  }}
+  onClick={() => handleAdd({
+    name: "Minimalist Smart Watch",
+    price: 149,
+    image: "watch3.jpg"
+  })}
 >
   Add to Cart
 </button>
@@ -210,17 +182,14 @@ function handleAdd() {
           <img src="/watch4.jpg" alt="Jeans" />
 
           <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Casio Vintage Watch",
-            price: 115,
-            image: "watch4.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Casio Vintage Watch",
+    price: 115,
+    image: "watch4.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -249,17 +218,14 @@ function handleAdd() {
           <img src="./watch5.jpg" alt="T-Shirt" />
 
           <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Cartier Tank Watch",
-            price: 203,
-            image: "watch5.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Cartier Tank Watch",
+    price: 203,
+    image: "watch5.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -288,17 +254,14 @@ function handleAdd() {
           <img src="./watch6.jpg" alt="Sweater" />
 
           <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Tissot PRX Watch",
-            price: 155,
-            image: "watch6.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Tissot PRX Watch",
+    price: 155,
+    image: "watch6.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -327,17 +290,14 @@ function handleAdd() {
           <img src="./watch7.jpg" alt="Sweater" />
 
          <button
-    className="cart-btn"
-    onClick={() => {
-        setSelectedProduct({
-            name: "Timex Marlin Watch",
-            price: 108,
-            image: "watch7.jpg"
-        });
-        setShowForm(true);
-    }}
+  className="cart-btn"
+  onClick={() => handleAdd({
+    name: "Timex Marlin Watch",
+    price: 108,
+    image: "watch7.jpg"
+  })}
 >
-    Add to Cart
+  Add to Cart
 </button>
         </div>
 
@@ -361,40 +321,7 @@ function handleAdd() {
     </div>
 
   </div>
-  {
-  showForm && (
-    <div className="popup">
-
-      <div className="popup-box">
-
-        <h2>Add to Cart</h2>
-
-        <input type="text" placeholder="Enter your name"  id='name'/>
-
-        <input type="text" placeholder="Phone number" id='phone' />
-
-        <textarea placeholder="Delivery address" id='address'></textarea>
-
-        <div className="popup-buttons">
-
-  <button className="add-btn" onClick={handleAdd}>
-    Add
-  </button>
-
-  <button
-    className="cancel-btn"
-    onClick={() => setShowForm(false)}
-  >
-    Cancel
-  </button>
-
-</div>
-
-      </div>
-
-    </div>
-  )
-}
+  
   <hr className='line'/>
 
   <div className="footer-section">
