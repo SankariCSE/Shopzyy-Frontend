@@ -44,6 +44,7 @@ function Checkout() {
             console.log("Saved Order:", response.data);
 
             localStorage.removeItem("cart");
+            window.location.reload();
 
         } catch (error) {
             console.log("Order Error:", error);
